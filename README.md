@@ -63,16 +63,16 @@ on Ubuntu/Arch, `linux-firmware` / `brcmfmac-firmware` on Fedora).
 ### Debian / Ubuntu (.deb)
 
 ```sh
-wget https://github.com/DeyAgrO/macbook-pro-13-2-linux/releases/latest/download/macbook-bcm43602-fix.deb
-sudo apt install ./macbook-bcm43602-fix.deb
+wget https://github.com/DeyAgrO/macbook-pro-13-2-linux/releases/latest/download/macbook-bcm43602-fix_1.0.0_all.deb
+sudo apt install ./macbook-bcm43602-fix_1.0.0_all.deb
 sudo reboot
 ```
 
 ### Fedora / openSUSE (.rpm)
 
 ```sh
-wget https://github.com/DeyAgrO/macbook-pro-13-2-linux/releases/latest/download/macbook-bcm43602-fix.rpm
-sudo dnf install ./macbook-bcm43602-fix.rpm   # or: sudo zypper install ./macbook-bcm43602-fix.rpm
+wget https://github.com/DeyAgrO/macbook-pro-13-2-linux/releases/latest/download/macbook-bcm43602-fix-1.0.0-1.noarch.rpm
+sudo dnf install ./macbook-bcm43602-fix-1.0.0-1.noarch.rpm   # or: sudo zypper install ./macbook-bcm43602-fix.rpm
 sudo reboot
 ```
 
