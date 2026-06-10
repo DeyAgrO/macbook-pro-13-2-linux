@@ -1,0 +1,10 @@
+[Unit]
+Description=Attach MacBook Pro T1 Touch Bar
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/touchbar-attach
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Reapply maximum legal TX power on the Broadcom BCM43602 after each connect.
+# The value resets to "auto" on reconnect/driver reload, so NetworkManager
+# calls this hook every time an interface comes up.
+case "$1" in
+    wl*)
+        if [ "$2" = "up" ] && command -v iw >/dev/null 2>&1; then
+            iw dev "$1" set txpower fixed 2300 2>/dev/null || true
+        fi
+        ;;
+esac

@@ -1,0 +1,30 @@
+# Maintainer: macbook-pro-13-2-linux contributors
+# Build from a repo checkout:  cd packaging/arch && makepkg -si
+pkgname=macbook-bcm43602-fix
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="WiFi fix for Broadcom BCM43602 on MacBook Pro 2016/2017 (NVRAM calibration + brcmfmac options)"
+arch=('any')
+url="https://github.com/DeyAgrO/macbook-pro-13-2-linux"
+license=('MIT')
+depends=('zstd' 'python')
+optdepends=('networkmanager: power-save and dispatcher integration'
+            'iw: TX power and regulatory domain control')
+install=$pkgname.install
+
+_repo="$(cd "$startdir/../.." && pwd)"
+
+package() {
+    install -D -m 644 "$_repo/firmware/brcmfmac43602-pcie.txt" \
+        "$pkgdir/usr/share/$pkgname/brcmfmac43602-pcie.txt"
+    install -D -m 755 "$_repo/scripts/patch-firmware-ccode.sh" \
+        "$pkgdir/usr/share/$pkgname/patch-firmware-ccode.sh"
+    install -D -m 644 "$_repo/config/modprobe.d/brcmfmac.conf" \
+        "$pkgdir/etc/modprobe.d/brcmfmac.conf"
+    install -D -m 644 "$_repo/config/NetworkManager/conf.d/wifi-powersave.conf" \
+        "$pkgdir/etc/NetworkManager/conf.d/wifi-powersave.conf"
+    install -D -m 644 "$_repo/config/NetworkManager/conf.d/no-mac-rand.conf" \
+        "$pkgdir/etc/NetworkManager/conf.d/no-mac-rand.conf"
+    install -D -m 755 "$_repo/config/NetworkManager/dispatcher.d/99-wifi-txpower" \
+        "$pkgdir/etc/NetworkManager/dispatcher.d/99-wifi-txpower"
+}

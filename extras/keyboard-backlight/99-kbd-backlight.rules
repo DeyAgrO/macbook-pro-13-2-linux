@@ -1,0 +1,2 @@
+# Turn on MacBook keyboard backlight at boot (applespi LED)
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="spi::kbd_backlight", ATTR{brightness}="80"

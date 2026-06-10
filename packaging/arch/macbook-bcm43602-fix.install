@@ -1,0 +1,27 @@
+post_install() {
+    FWDIR=/usr/lib/firmware/brcm
+    MAC=""
+    for iface in /sys/class/net/wl*; do
+        [ -e "$iface" ] && MAC="$(cat "$iface/address")" && break
+    done
+    [ -n "$MAC" ] || MAC="02:$(od -An -N5 -tx1 /dev/urandom | tr ' ' ':' | cut -c2-15)"
+    sed "s/^macaddr=.*/macaddr=$MAC/" /usr/share/macbook-bcm43602-fix/brcmfmac43602-pcie.txt \
+        > "$FWDIR/brcmfmac43602-pcie.txt"
+    sh /usr/share/macbook-bcm43602-fix/patch-firmware-ccode.sh "$FWDIR" || true
+    mkinitcpio -P || true
+    echo "==> macbook-bcm43602-fix: installed (macaddr=$MAC). Reboot, then if your"
+    echo "==> router uses WPA2/WPA3 mixed mode:"
+    echo "==>   nmcli connection modify <wifi-name> 802-11-wireless-security.pmf disable"
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    rm -f /usr/lib/firmware/brcm/brcmfmac43602-pcie.txt
+    if [ -f /usr/lib/firmware/brcm/brcmfmac43602-pcie.bin.zst ]; then
+        rm -f /usr/lib/firmware/brcm/brcmfmac43602-pcie.bin
+    fi
+    mkinitcpio -P || true
+}

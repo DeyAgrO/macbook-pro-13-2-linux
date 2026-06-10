@@ -1,0 +1,17 @@
+#!/bin/sh
+# Bind the T1 iBridge (05ac:8600) Touch Bar to the apple-ibridge driver.
+modprobe apple-ib-tb 2>/dev/null || exit 0
+modprobe apple-ib-als 2>/dev/null || true
+for d in /sys/bus/usb/devices/*; do
+    [ -f "$d/idVendor" ] || continue
+    [ "$(cat "$d/idVendor")$(cat "$d/idProduct")" = "05ac8600" ] || continue
+    dev=$(basename "$d")
+    for intf in "$dev:1.2" "$dev:1.3"; do
+        if [ -e "/sys/bus/usb/drivers/usbhid/$intf" ]; then
+            printf '%s' "$intf" > /sys/bus/usb/drivers/usbhid/unbind 2>/dev/null || true
+            printf '%s' "$intf" > /sys/bus/usb/drivers_probe 2>/dev/null || true
+        fi
+    done
+    exit 0
+done
+logger -t touchbar "iBridge (05ac:8600) not found; T1 may be in recovery mode (full power-off needed)"
