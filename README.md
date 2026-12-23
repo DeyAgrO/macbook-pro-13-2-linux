@@ -100,6 +100,32 @@ your connection (see [Router-side recommendations](#router-side-recommendations)
 nmcli connection modify "<your-wifi-name>" 802-11-wireless-security.pmf disable
 ```
 
+## All drivers in one script
+
+`scripts/install-drivers.sh` sets up all the hardware after a fresh install:
+WiFi, sound and microphone, Touch Bar and camera, touchpad, and keyboard
+backlight. It supports Debian-based (Debian, Ubuntu, Lubuntu, Mint) and
+Fedora-based systems.
+
+```sh
+git clone https://github.com/DeyAgrO/macbook-pro-13-2-linux.git
+cd macbook-pro-13-2-linux
+sudo ./scripts/install-drivers.sh --country FR    # use your own country code!
+sudo reboot
+```
+
+Add `--dry-run` to see what it would do, or `--only audio,touchbar` to install
+some parts. Run it again after a distribution upgrade: a new release can reject
+drivers built for the old one.
+
+The Touch Bar part uses [T1Bridge](https://github.com/standardagents/t1bridge)
+and replaces the older `extras/touchbar/` setup; don't install both. Touch ID is
+not included.
+
+> Tested on a MacBookPro13,2 with Ubuntu 26.04 (kernel 7.0): both drivers build
+> and match the kernel. A complete run on a fresh install, and Fedora, have not
+> been tested yet.
+
 ## Manual playbook (step by step)
 
 Use this if you want to understand each step or adapt it to another distro,

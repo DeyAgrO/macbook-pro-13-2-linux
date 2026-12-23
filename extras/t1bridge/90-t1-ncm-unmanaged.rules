@@ -1,0 +1,2 @@
+# Keep NetworkManager off the T1 chip's private USB network interface.
+ACTION=="add", SUBSYSTEM=="net", ENV{ID_VENDOR_ID}=="05ac", ENV{ID_MODEL_ID}=="8600", ENV{NM_UNMANAGED}="1"

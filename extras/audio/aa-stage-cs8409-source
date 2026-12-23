@@ -1,0 +1,30 @@
+#!/bin/sh
+# Kernel postinst hook: stage the cs8409 kernel source for an incoming kernel
+# BEFORE DKMS autoinstall tries to (re)build snd_hda_macbookpro against it.
+#
+# Installed as /etc/kernel/postinst.d/aa-stage-cs8409-source .
+# run-parts executes /etc/kernel/postinst.d/* in C-locale alphabetical order,
+# and DKMS autoinstall runs from /etc/kernel/postinst.d/dkms — so the "aa-"
+# prefix guarantees we stage the source tarball first (aa- sorts before dkms).
+#
+# DEFENSIVE BY DESIGN: this hook must NEVER block a kernel install. It logs to
+# /var/log/cs8409-stage.log and always exits 0, whatever happens.
+#
+# $1 = version of the kernel being installed (e.g. 6.18.0-10-generic).
+
+inst_kern="$1"
+LOG=/var/log/cs8409-stage.log
+STAGER=/usr/local/sbin/stage-cs8409-source
+
+{
+    echo "=== $(date -Is 2>/dev/null || date) postinst hook: kernel=${inst_kern:-<none>} ==="
+    if [ -z "$inst_kern" ]; then
+        echo "no kernel version passed; nothing to do"
+    elif [ ! -x "$STAGER" ]; then
+        echo "staging script $STAGER missing or not executable; skipping"
+    else
+        "$STAGER" "$inst_kern" && echo "staging OK" || echo "staging FAILED (non-fatal, continuing)"
+    fi
+} >> "$LOG" 2>&1
+
+exit 0
